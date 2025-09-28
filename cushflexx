@@ -1,0 +1,40 @@
+
+--><!doctype html>
+
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Buraya Girenleri Gorebiliyorum</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--glass: rgba(255,255,255,0.04)}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    body{display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#071427 0%, #091424 100%);color:#e6eef8}
+    .card{width:min(720px,94vw);padding:36px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 10px 30px rgba(2,6,23,0.6);text-align:center}
+    h1{margin:0 0 12px;font-size:22px;letter-spacing:0.2px}
+    p.big{font-size:28px;margin:8px 0 18px;font-weight:600}
+    .muted{opacity:0.7;font-size:13px}
+    .btn{display:inline-block;margin-top:14px;padding:10px 16px;border-radius:10px;background:var(--glass);backdrop-filter: blur(6px);cursor:pointer;border:1px solid rgba(255,255,255,0.04)}
+    footer{margin-top:18px;font-size:12px;color:rgba(230,238,248,0.65)}
+    @media(max-width:420px){p.big{font-size:20px}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Link: Instagram Bio için Hazır</h1>
+    <p class="big">buraya girenleri bir kodla gorebiliyorum</p>
+    <div class="muted">Bu mesaj yalnızca bir gösterge/illusyondur — Instagram dış linklerden gerçek ziyaretçi verisi vermez.</div>
+    <button class="btn" id="copyBtn">Linki kopyala (placeholder)</button>
+    <footer>Hazır dosyayı barındırıp gerçek URL'yi bio'na yapıştır. İstersen nasıl hostlayacağını adım adım yazayım.</footer>
+  </div>  <script>
+    // Buton sadece örnek; gerçek linki senin barındırdığın URL ile değiştir.
+    const copyBtn = document.getElementById('copyBtn');
+    copyBtn.addEventListener('click', ()=>{
+      const placeholder = location.href; // sayfa yüklendikten sonra burası gerçek URL olur
+      navigator.clipboard?.writeText(placeholder).then(()=>{
+        copyBtn.textContent = 'Kopyalandı!';
+        setTimeout(()=>copyBtn.textContent='Linki kopyala (placeholder)',1500);
+      }).catch(()=>{copyBtn.textContent='Kopyalama desteklenmiyor';setTimeout(()=>copyBtn.textContent='Linki kopyala (placeholder)',1500)})
+    })
+  </script></body>
+</html>
